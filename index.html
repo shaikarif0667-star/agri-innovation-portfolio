@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arif's Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- SCREEN 1: Entry Gate -->
+  <section id="gateScreen" class="gate-screen">
+    <canvas id="gateCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <div class="gate-card">
+      <div class="gate-avatar-wrap">
+        <span class="gate-orbit" aria-hidden="true"></span>
+        <div class="gate-avatar" id="gateAvatar">
+          <svg viewBox="0 0 24 24" class="user-icon" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+          </svg>
+        </div>
+      </div>
+
+      <h1 id="gateHeading">Welcome to Arif's Portfolio</h1>
+      <p class="gate-sub">Enter your name to continue.</p>
+
+      <form id="gateForm" class="gate-form" novalidate>
+        <label class="field">
+          <span>Your name *</span>
+          <input id="visitorNameInput" type="text" placeholder="e.g. Ravi" autocomplete="name" required />
+        </label>
+
+        <label class="field">
+          <span>Your email (optional)</span>
+          <input id="visitorEmailInput" type="email" placeholder="you@example.com" autocomplete="email" />
+        </label>
+
+        <p id="gateError" class="form-error hidden"></p>
+
+        <button type="submit" class="btn-primary gate-submit">
+          Enter Portfolio →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: 6.4s Full-Screen Cinematic Welcome Animation -->
+  <section id="welcomeScreen" class="welcome-screen hidden" aria-live="polite">
+    <canvas id="welcomeCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow ambient-pulse" aria-hidden="true"></div>
+
+    <div class="corner-brackets" aria-hidden="true">
+      <span class="cb tl"></span>
+      <span class="cb tr"></span>
+      <span class="cb bl"></span>
+      <span class="cb br"></span>
+    </div>
+
+    <div class="welcome-center">
+      <div class="orbital-stage">
+        <span class="pulse-ring r1" aria-hidden="true"></span>
+        <span class="pulse-ring r2" aria-hidden="true"></span>
+        <span class="pulse-ring r3" aria-hidden="true"></span>
+
+        <svg id="dialSvg" class="dial-outer" viewBox="0 0 240 240" aria-hidden="true"></svg>
+
+        <svg class="dial-dashed" viewBox="0 0 210 210" aria-hidden="true">
+          <circle cx="105" cy="105" r="98" class="dashed-circle"></circle>
+          <circle cx="105" cy="7" r="4" class="orbit-dot"></circle>
+          <circle cx="105" cy="203" r="2.5" class="orbit-dot dim"></circle>
+        </svg>
+
+        <svg class="dial-progress" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="84" class="prog-track"></circle>
+          <circle cx="100" cy="100" r="84" id="progArc" class="prog-arc"></circle>
+        </svg>
+
+        <div class="welcome-avatar" id="welcomeAvatar">
+          <svg viewBox="0 0 24 24" class="user-icon lg" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+          </svg>
+          <span class="shimmer" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <span id="welcomeLabel" class="welcome-label">Personal greeting</span>
+
+      <div class="welcome-title-row">
+        <span id="welcomePrefix" class="welcome-prefix">Welcome,</span>
+        <span id="welcomeVisitorName" class="welcome-name"></span>
+      </div>
+
+      <div id="welcomeRule" class="welcome-rule"></div>
+
+      <p id="welcomeBrand" class="welcome-brand">to Arif's Portfolio</p>
+
+      <div class="welcome-meter">
+        <div class="meter-meta">
+        </div>
+        <div class="meter-track">
+          <div id="welcomeBar" class="meter-fill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: Main Dashboard -->
+  <div id="dashboardScreen" class="dashboard-shell hidden">
+    <header class="topbar">
+      <button id="brandHomeBtn" type="button" class="brand">Arif's Portfolio</button>
+
+      <div class="toolbar">
+        <div class="swatches" aria-label="Accent color">
+          <button type="button" class="swatch" data-color="gold" title="Gold" aria-label="Gold"></button>
+          <button type="button" class="swatch" data-color="emerald" title="Emerald" aria-label="Emerald"></button>
+          <button type="button" class="swatch" data-color="ocean" title="Ocean" aria-label="Ocean"></button>
+        </div>
+
+        <button id="replayBtn" type="button" class="btn-outline">Replay</button>
+        <button id="themeBtn" type="button" class="btn-outline">Light</button>
+        <button id="adminBtn" type="button" class="btn-primary">Admin</button>
+      </div>
+    </header>
+
+    <main id="mainView" class="main"></main>
+
+    <footer class="footer">
+      <span id="footerBrand">Arif's Portfolio</span>
+      <small>© <span id="year">2026</span></small>
+    </footer>
+  </div>
+
+  <!-- ADMIN STUDIO MODAL (Private — Only visible when clicking Admin) -->
+  <div id="adminModal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Admin Studio">
+      <div class="modal-head">
+        <div>
+          <h2>Admin Studio</h2>
+          <p class="modal-note">
+            Local draft mode (saved in this browser). We'll connect real Supabase Auth later for live public security.
+          </p>
+        </div>
+        <button id="closeAdminBtn" type="button" class="btn-outline">Close</button>
+      </div>
+
+      <!-- Private Admin-Only Stats -->
+      <div id="adminStats" class="admin-stats"></div>
+
+      <!-- Tabs -->
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" data-tab="visitors">Visitors</button>
+        <button type="button" class="tab-btn" data-tab="profile">Profile &amp; Photo</button>
+        <button type="button" class="tab-btn" data-tab="entries">Entries</button>
+      </div>
+
+      <div id="adminNotice" class="admin-notice hidden" role="status"></div>
+
+      <!-- Tab: Visitors -->
+      <div id="tabVisitors" class="tab-panel">
+        <div class="panel-row">
+          <span class="panel-heading">Visitor Log (<span id="visitorTotal">0</span>)</span>
+          <button id="clearVisitorsBtn" type="button" class="btn-danger-text hidden">Clear log</button>
+        </div>
+        <div id="visitorTableWrap"></div>
+      </div>
+
+      <!-- Tab: Profile & Photo -->
+      <form id="profileForm" class="tab-panel hidden">
+        <div class="photo-editor">
+          <div class="photo-preview" id="adminPhotoPreview">
+            <svg viewBox="0 0 24 24" class="user-icon" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+            </svg>
+          </div>
+          <div class="photo-actions">
+            <strong>Profile Photo</strong>
+            <div class="photo-btns">
+              <label class="btn-outline file-label">
+                Upload photo
+                <input id="photoFileInput" type="file" accept="image/*" hidden />
+              </label>
+              <button id="removePhotoBtn" type="button" class="btn-danger-text hidden">Remove</button>
+            </div>
+            <input id="photoUrlInput" type="url" placeholder="Or paste image URL (https://...)" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Display Name</span>
+            <input id="pName" type="text" placeholder="Your name" />
+          </label>
+          <label class="field">
+            <span>Portfolio / Welcome Title</span>
+            <input id="pBrand" type="text" placeholder="Arif's Portfolio" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Role / Tagline</span>
+          <input id="pRole" type="text" placeholder="Add your role or tagline..." />
+        </label>
+
+        <label class="field">
+          <span>Bio</span>
+          <textarea id="pBio" rows="3" placeholder="Write a short introduction..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>External Link (optional)</span>
+          <input id="pLink" type="url" placeholder="https://..." />
+        </label>
+
+        <button type="submit" class="btn-primary">Save Profile</button>
+      </form>
+
+      <!-- Tab: Entries -->
+      <div id="tabEntries" class="tab-panel hidden">
+        <form id="entryForm" class="sub-box">
+          <div class="panel-row">
+            <strong id="entryFormTitle">Add Entry</strong>
+            <button id="resetEntryBtn" type="button" class="btn-text">Clear</button>
+          </div>
+          <input id="entryId" type="hidden" />
+          <div class="form-grid">
+            <label class="field">
+              <span>Section</span>
+              <select id="entrySection"></select>
+            </label>
+            <label class="field">
+              <span>Subtitle / Date</span>
+              <input id="entrySubtitle" type="text" placeholder="e.g. 2026 · Published" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Title *</span>
+            <input id="entryTitle" type="text" required placeholder="Entry title" />
+          </label>
+          <label class="field">
+            <span>Description</span>
+            <textarea id="entryDesc" rows="2" placeholder="Details..."></textarea>
+          </label>
+          <label class="field">
+            <span>Link (optional)</span>
+            <input id="entryLink" type="url" placeholder="https://..." />
+          </label>
+          <div class="panel-row">
+            <label class="check-row">
+              <input id="entryPublished" type="checkbox" checked />
+              <span>Published</span>
+            </label>
+            <button type="submit" class="btn-primary">Save Entry</button>
+          </div>
+        </form>
+
+        <div id="adminEntriesList" class="entries-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
